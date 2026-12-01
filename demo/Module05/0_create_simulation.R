@@ -1,5 +1,6 @@
 # create the train/test split used in the demos
 # ==============================================
+setwd("/Users/zhengp/Documents/teaching/HMS520/Autumn2026/HMS520-Autumn2026/demo/Module05")
 library("data.table")
 
 seed <- 123L
