@@ -11,19 +11,20 @@ deaths = {"A": 100, "B": 120, "C": 95}
 # what happens when you look up deaths["D"]?
 # try deaths.get("D", 0) -- a lookup with a default
 print(f"population in location B: {population['B']}")
-# print(population["D"])
-print(population.get("D", 0))
+population["D"] = 1200
+# print(deaths["D"])  # KeyError: 'D' -- the key does not exist
+print(deaths.get("D", 0))
 
 
 # looping --------------------------------------------------------------------
 # loop over population.items() and print "location <key>: <value> people"
 # (.keys() and .values() give the pieces separately)
 for k in population.keys():
-  print(k)
+    print(k)
 for v in population.values():
-  print(v)
+    print(v)
 for k, v in population.items():
-  print(f"population['{k}'] = {v}")
+    print(f"location {k}: {v} people")
 
 
 # exercise -------------------------------------------------------------------
@@ -34,15 +35,22 @@ for k, v in population.items():
 # (hint: max(mortality_rate, key=mortality_rate.get))
 mortality_rate = {}
 for k in deaths.keys():
-  mortality_rate[k] = deaths[k] / population[k]
-  print(mortality_rate)
-  
+    mortality_rate[k] = deaths[k] / population[k]
+print(mortality_rate)
+
+# the comprehension needs the key: part -- without it, {.. for ..} builds a SET
 mortality_rate = {
-  deaths[k] / population[k] for k in deaths.keys()
+    k: deaths[k] / population[k] for k in deaths.keys()
 }
 print(mortality_rate)
+
+print(f"highest mortality rate: {max(mortality_rate, key=mortality_rate.get)}")
 
 # counting -------------------------------------------------------------------
 # count how often each letter appears in the word below, using a dict
 # (hint: counts.get(letter, 0) + 1)
 word = "mississippi"
+counts = {}
+for letter in word:
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)

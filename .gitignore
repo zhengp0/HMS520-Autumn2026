@@ -50,3 +50,11 @@ rsconnect/
 
 # RStudio project
 *.Rproj
+
+# Python virtual environments
+env/
+.venv/
+
+# Python cache and notebook checkpoints
+__pycache__/
+.ipynb_checkpoints/

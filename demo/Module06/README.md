@@ -23,3 +23,19 @@ python 0_basics.py           # run a script
 - `3_set.py`: unique values, membership, set algebra
 - `4_function.py`: def, default arguments, multiple return values
 - `5_class.py`: attributes, methods, putting it all together
+- `6_data_science.ipynb`: the full pass -- numpy, pandas and matplotlib on
+  `iris.csv`, redoing the Module 05 regression (load, explore, visualize,
+  model, evaluate)
+
+## Jupyter notebook (last lecture)
+
+The data science demo is a Jupyter notebook. It needs the three packages from
+the lecture plus Jupyter itself:
+
+```bash
+uv pip install numpy pandas matplotlib statsmodels jupyterlab
+jupyter lab
+```
+
+then open `6_data_science.ipynb` in the browser tab that appears. Run a cell
+with `Shift+Enter`.
